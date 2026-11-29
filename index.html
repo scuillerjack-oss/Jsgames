@@ -1,35 +1,195 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>JS GAMES</title>
-<meta name="description" content="JS GAMES, petit studio français de jeux mobiles. Éditeur d'ORBITA et de FRONTIÈRES: ARKEN.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JS GAMES – Studio de jeux mobiles</title>
+<meta name="description" content="JS GAMES, studio indépendant français : conception, développement, publication et commercialisation de jeux mobiles. Éditeur d'ORBITA et de FRONTIÈRES : ARKEN.">
 <link rel="icon" href="orbita-icon.png">
-<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: chaleureux, sérieux, artisan indépendant qui vend ses jeux
+   IDEA: une enseigne de studio sous un ciel de nuit, avec planètes en orbite
+   PICTURE: système orbital en SVG, planètes et satellite qui tournent
+   COLOUR and TYPE: sarcelle profond, crème, corail ; Fredoka + Nunito
+   LAYOUT: affiche plein écran puis sections calmes, pied de page légal */
+:root{color-scheme:light dark;
+--bg:light-dark(#f5f0e6,#0d1f1e);--ink:light-dark(#10302d,#efe9dc);--mute:light-dark(#4a625f,#a9bcb8);
+--card:light-dark(#fffaf1,#14302e);--line:light-dark(#dccfb8,#24443f);--link:light-dark(#b8401f,#ff9f85);
+--deep:#0b3d3a;--deep2:#082b29;--cream:#f4efe4;--coral:#ff7a59}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;text-wrap:balance;margin:0 0 .5em}
+h2{font-size:clamp(28px,4vw,40px)}h3{font-size:22px;margin:0}
+a{color:var(--link)}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+nav{background:var(--deep2);color:var(--cream)}
+nav a{color:var(--cream)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;padding:12px max(5vw,16px)}
+nav .logo{font-family:Fredoka;font-weight:700;font-size:22px;margin-right:auto;text-decoration:none}
+nav .logo b{color:var(--coral)}
+nav a.l{text-decoration:none;opacity:.85;font-weight:600;padding:10px 0}
+nav a.l:hover,nav a.l:focus-visible{opacity:1;text-decoration:underline}
+.hero{background:radial-gradient(120% 90% at 80% 30%,#11504b 0%,var(--deep) 45%,var(--deep2) 100%);color:var(--cream)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:32px;align-items:center}
+.hero h1{font-size:clamp(40px,6vw,64px)}
+.hero h1 span{color:var(--coral)}
+.hero p{font-size:19px;max-width:34em;color:#d6e2de}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding:0;list-style:none}
+.tags li{border:1px solid #3c6c66;border-radius:99px;padding:6px 14px;font-weight:600;font-size:15px}
+.fig{position:relative;aspect-ratio:1/1;max-height:460px;width:100%}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.spin{transform-origin:250px 250px;animation:r 38s linear infinite}
+.spin2{transform-origin:250px 250px;animation:r 22s linear infinite reverse}
+.spin3{transform-origin:250px 250px;animation:r 60s linear infinite}
+@keyframes r{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spin,.spin2,.spin3{animation:none}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.grid.small{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.card p{margin:.4em 0 0;color:var(--mute)}
+.game{display:flex;flex-direction:column;gap:8px}
+.game .hd{display:flex;gap:14px;align-items:center}
+.game img{width:60px;height:60px;border-radius:14px;flex:none}
+.game .kind{font-size:15px;color:var(--mute)}
+.st{align-self:flex-start;font-size:14px;font-weight:700;border-radius:99px;padding:4px 12px;background:light-dark(#ffe3d9,#3a2620);color:light-dark(#9a3417,#ffb39f)}
+.st.dev{background:light-dark(#e3efe9,#1c3a36);color:light-dark(#22574f,#9fd2c8)}
+h2.sub{font-size:26px;margin-top:40px}
+.lead{font-size:19px;max-width:44em}
+ul.act{columns:2 280px;column-gap:40px;padding-left:1.1em;margin:18px 0 0}
+ul.act li{break-inside:avoid;margin-bottom:8px}
+.legal{background:light-dark(#ece4d4,#0a1817)}
+.legal .grid{align-items:start}
+.legal dl{margin:0;display:grid;grid-template-columns:9em minmax(0,1fr);gap:6px 14px;font-size:16px}
+.legal dt{font-weight:700}.legal dd{margin:0;color:var(--mute)}
+.legal ul{padding-left:1.1em;color:var(--mute);font-size:16px}
+footer{background:var(--deep2);color:#c9d8d4;font-size:15px}
+footer a{color:#c9d8d4}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.fig{max-height:340px;order:-1}}
+@media(max-width:600px){.legal dl{grid-template-columns:minmax(0,1fr)}.legal dd{margin-bottom:8px}}
+</style>
 </head>
 <body>
-<main>
-  <header><div class="brand">JS GAMES</div></header>
-  <h1>Des petits jeux mobiles, calmes et soignés.</h1>
-  <p class="muted">JS GAMES est un studio indépendant français. Nos jeux se jouent à son rythme, sans chronomètre ni pression.</p>
+<nav><div class="wrap">
+  <a class="logo" href="#accueil">JS <b>GAMES</b></a>
+  <a class="l" href="#studio">Le studio</a>
+  <a class="l" href="#jeux">Nos jeux</a>
+  <a class="l" href="#contact">Contact</a>
+  <a class="l" href="#mentions">Mentions légales</a>
+</div></nav>
 
-  <section class="card">
-    <header><img src="orbita-icon.png" alt="Icône d'ORBITA"><div><h2 style="margin:0">ORBITA</h2><span class="muted">Puzzle de tri de fleurs</span></div></header>
-    <p>Trie les fleurs par couleur dans une prairie apaisante. Des niveaux faits main, des indices quand on bloque, et aucune limite de temps.</p>
-    <p><a href="politique-de-confidentialite.html">Politique de confidentialité d'ORBITA</a></p>
-  </section>
+<header class="hero band" id="accueil"><div class="wrap">
+  <div>
+    <h1>JS GAMES, studio français de <span>jeux mobiles</span></h1>
+    <p>Nous concevons, développons, publions et commercialisons nos propres jeux pour smartphones, à destination du grand public, avec Google Play comme premier canal de distribution.</p>
+    <ul class="tags"><li>Activité commerciale</li><li>Android · Google Play</li><li>Jeux grand public</li><li>Basé en France</li></ul>
+  </div>
+  <div class="fig" aria-hidden="true">
+    <svg viewBox="0 0 500 500">
+      <defs>
+        <radialGradient id="sun" cx="40%" cy="38%" r="65%"><stop offset="0" stop-color="#fff1c4"/><stop offset=".55" stop-color="#ffc861"/><stop offset="1" stop-color="#e98a3a"/></radialGradient>
+        <radialGradient id="p1" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#ffb39f"/><stop offset="1" stop-color="#d9502f"/></radialGradient>
+        <radialGradient id="p2" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#b8f0e2"/><stop offset="1" stop-color="#2f8f80"/></radialGradient>
+        <radialGradient id="glow" r="50%"><stop offset="0" stop-color="#ffc861" stop-opacity=".45"/><stop offset="1" stop-color="#ffc861" stop-opacity="0"/></radialGradient>
+      </defs>
+      <g fill="#f4efe4" opacity=".7">
+        <circle cx="40" cy="60" r="1.6"/><circle cx="120" cy="30" r="1.1"/><circle cx="460" cy="80" r="1.8"/><circle cx="420" cy="440" r="1.3"/><circle cx="70" cy="420" r="1.5"/><circle cx="300" cy="20" r="1"/><circle cx="480" cy="270" r="1.2"/><circle cx="20" cy="250" r="1.1"/><circle cx="200" cy="480" r="1.4"/>
+      </g>
+      <g fill="none" stroke="#f4efe4" stroke-opacity=".22" stroke-width="1.5">
+        <circle cx="250" cy="250" r="105"/><circle cx="250" cy="250" r="160" stroke-dasharray="4 8"/><circle cx="250" cy="250" r="215"/>
+      </g>
+      <circle cx="250" cy="250" r="120" fill="url(#glow)"/>
+      <circle cx="250" cy="250" r="58" fill="url(#sun)"/>
+      <path d="M205 268a58 58 0 0 0 98 6" fill="none" stroke="#fff6dc" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/>
+      <g class="spin2"><circle cx="355" cy="250" r="14" fill="url(#p2)"/></g>
+      <g class="spin"><circle cx="250" cy="90" r="24" fill="url(#p1)"/><ellipse cx="250" cy="90" rx="38" ry="8" fill="none" stroke="#ffd6c9" stroke-width="2.5" stroke-opacity=".8"/></g>
+      <g class="spin3"><rect x="455" y="244" width="14" height="12" rx="3" fill="#f4efe4"/><rect x="438" y="246" width="13" height="8" fill="#ff7a59"/><rect x="473" y="246" width="13" height="8" fill="#ff7a59"/></g>
+    </svg>
+  </div>
+</div></header>
 
-  <section class="card">
-    <header><img src="arken-icon.png" alt="Icône de FRONTIÈRES: ARKEN"><div><h2 style="margin:0">FRONTIÈRES: ARKEN</h2><span class="muted">Stratégie au tour par tour</span></div></header>
-    <p>Choisis ta nation, négocie, trahis ou protège tes voisins, et conquiers l'archipel d'Arken en 40 ou 80 tours, sur terre comme sur mer.</p>
-    <p><a href="politique-de-confidentialite-arken.html">Politique de confidentialité d'ARKEN</a></p>
-  </section>
+<section class="band" id="studio"><div class="wrap">
+  <h2>Le studio</h2>
+  <p class="lead">JS GAMES est une entreprise individuelle française (micro-entreprise) dont l'activité est la création de jeux vidéo mobiles à but lucratif. Le studio réalise chaque étape, de l'idée jusqu'à la mise en vente.</p>
+  <ul class="act">
+    <li><strong>Conception</strong> : idées de jeu, règles, niveaux, équilibrage de la difficulté.</li>
+    <li><strong>Développement</strong> : programmation, graphismes, sons et tests sur de vrais appareils.</li>
+    <li><strong>Publication</strong> : mise en ligne et suivi des jeux sur Google Play.</li>
+    <li><strong>Commercialisation</strong> : revenus tirés de la publicité intégrée (Google AdMob) et d'achats dans l'application.</li>
+    <li><strong>Maintenance</strong> : mises à jour, corrections et prise en compte des retours des joueurs.</li>
+    <li><strong>Tests</strong> : phases de test avec des joueurs avant chaque sortie.</li>
+  </ul>
+</div></section>
 
-  <h2>Contact</h2>
-  <p>Une question, un souci, une idée ? Écris-nous : <a href="mailto:scuillerjack@gmail.com">scuillerjack@gmail.com</a></p>
+<section class="band" id="jeux" style="padding-top:0"><div class="wrap">
+  <h2>Nos jeux</h2>
+  <div class="grid">
+    <article class="card game">
+      <div class="hd"><img src="orbita-icon.png" alt="Icône d'ORBITA"><div><h3>ORBITA</h3><span class="kind">Puzzle de tri de fleurs</span></div></div>
+      <span class="st">En test sur Google Play</span>
+      <p>Trie les fleurs par couleur dans une prairie apaisante. Des niveaux faits main, des indices quand on bloque, et aucune limite de temps.</p>
+      <p><a href="politique-de-confidentialite.html">Politique de confidentialité d'ORBITA</a></p>
+    </article>
+    <article class="card game">
+      <div class="hd"><img src="arken-icon.png" alt="Icône de FRONTIÈRES : ARKEN"><div><h3>FRONTIÈRES : ARKEN</h3><span class="kind">Stratégie</span></div></div>
+      <span class="st dev">En développement</span>
+      <p>Choisis ta nation, négocie, trahis ou protège tes voisins, et conquiers l'archipel d'Arken, sur terre comme sur mer.</p>
+      <p><a href="politique-de-confidentialite-arken.html">Politique de confidentialité d'ARKEN</a></p>
+    </article>
+  </div>
 
-  <footer>JS GAMES — micro-entreprise, France.</footer>
-</main>
+  <h2 class="sub">Prochainement</h2>
+  <div class="grid small">
+    <article class="card game"><span class="st dev">En développement</span><h3>RUPTURE</h3><p>Un jeu sur carte, face à une intelligence artificielle qui a mal tourné.</p></article>
+    <article class="card game"><span class="st dev">En développement</span><h3>BREAKPOINT</h3><p>Nouveau jeu en préparation.</p></article>
+    <article class="card game"><span class="st dev">En développement</span><h3>BASTION LINE</h3><p>Nouveau jeu en préparation.</p></article>
+    <article class="card game"><span class="st dev">En développement</span><h3>MURPHY</h3><p>Nouveau jeu en préparation.</p></article>
+    <article class="card game"><span class="st dev">En développement</span><h3>Ma petite supérette</h3><p>Jeu de gestion : fais tourner ton magasin, embauche et fais grandir ta popularité.</p></article>
+  </div>
+</div></section>
+
+<section class="band" id="contact" style="padding-top:0"><div class="wrap">
+  <div class="card">
+    <h2>Contact</h2>
+    <p>Une question sur nos jeux, un problème technique ou une demande professionnelle ? Écris-nous : <a href="mailto:scuillerjack@gmail.com">scuillerjack@gmail.com</a>. Nous répondons en français, en général sous quelques jours.</p>
+  </div>
+</div></section>
+
+<section class="band legal" id="mentions"><div class="wrap">
+  <div class="grid">
+    <div class="card">
+      <h2>Mentions légales</h2>
+      <dl>
+        <dt>Éditeur</dt><dd>JS GAMES, entreprise individuelle (micro-entreprise)</dd>
+        <dt>Activité</dt><dd>Conception, développement, publication et commercialisation de jeux mobiles</dd>
+        <dt>Responsable</dt><dd>Jack, entrepreneur individuel</dd>
+        <dt>SIRET</dt><dd>132 149 501 00018</dd>
+        <dt>TVA</dt><dd>TVA non applicable, art. 293 B du CGI</dd>
+        <dt>Contact</dt><dd>scuillerjack@gmail.com</dd>
+        <dt>Hébergeur</dt><dd>GitHub Pages, GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis</dd>
+      </dl>
+    </div>
+    <div class="card">
+      <h2>Vos données</h2>
+      <p>Chaque jeu publié a sa propre politique de confidentialité :</p>
+      <ul>
+        <li><a href="politique-de-confidentialite.html">ORBITA</a></li>
+        <li><a href="politique-de-confidentialite-arken.html">FRONTIÈRES : ARKEN</a></li>
+      </ul>
+      <p>Les achats passent par Google Play : JS GAMES n'a jamais accès à vos données bancaires. Nous ne vendons aucune donnée personnelle.</p>
+    </div>
+  </div>
+</div></section>
+
+<footer class="band" style="padding-block:24px"><div class="wrap">
+  <span>© 2026 JS GAMES · Studio indépendant de jeux mobiles · France</span>
+  <a href="#accueil">Haut de page</a>
+</div></footer>
 </body>
 </html>
